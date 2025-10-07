@@ -1,0 +1,70 @@
+{% extends 'business/base.html' %}
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-4">Approved Student Businesses</h2>
+
+<!-- Filter and Search -->
+<form method="get" class="flex flex-wrap gap-2 mb-6">
+  <input type="text" name="q" value="{{ query }}" placeholder="Search..."
+         class="border px-4 py-2 rounded w-full md:w-auto">
+  
+  <select name="category" class="border px-4 py-2 rounded w-full md:w-auto">
+    <option value="all">All Categories</option>
+    <option value="tech" {% if selected_category == 'tech' %}selected{% endif %}>Tech</option>
+    <option value="fashion" {% if selected_category == 'fashion' %}selected{% endif %}>Fashion</option>
+    <option value="food" {% if selected_category == 'food' %}selected{% endif %}>Food</option>
+    <option value="services" {% if selected_category == 'services' %}selected{% endif %}>Services</option>
+    <option value="others" {% if selected_category == 'others' %}selected{% endif %}>Others</option>
+  </select>
+
+  <button type="submit" class="bg-primary text-white px-4 py-2 rounded hover:bg-green-800">
+    Filter
+  </button>
+</form>
+
+<!-- Cards Grid -->
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+  {% for listing in page_obj %}
+  <div class="bg-white shadow p-4 rounded hover:shadow-lg transition">
+    <h3 class="text-xl font-bold mb-1">{{ listing.name }}</h3>
+    <p class="text-sm text-gray-500 mb-2">{{ listing.get_category_display }}</p>
+    <p class="mb-2 text-gray-800">{{ listing.description|truncatewords:20 }}</p>
+    <div class="text-sm">
+      <p><strong>Email:</strong> {{ listing.contact_email }}</p>
+      {% if listing.phone %}<p><strong>Phone:</strong> {{ listing.phone }}</p>{% endif %}
+      {% if listing.website %}<p><a class="text-blue-600" href="{{ listing.website }}" target="_blank">Website</a></p>{% endif %}
+      {% if listing.instagram %}<p><a class="text-pink-600" href="{{ listing.instagram }}" target="_blank">Instagram</a></p>{% endif %}
+      {% if listing.twitter %}<p><a class="text-blue-400" href="{{ listing.twitter }}" target="_blank">Twitter</a></p>{% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-gray-500">No approved businesses found.</p>
+  {% endfor %}
+</div>
+
+<!-- Pagination Controls -->
+<div class="flex items-center justify-between border-t pt-4">
+  <div>
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category != 'all' %}&category={{ selected_category }}{% endif %}" 
+         class="px-4 py-2 border rounded-lg text-primary hover:bg-gray-50">
+        &larr; Previous
+      </a>
+    {% endif %}
+  </div>
+  
+  <span class="text-sm text-gray-600">
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+  </span>
+  
+  <div>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category != 'all' %}&category={{ selected_category }}{% endif %}"
+         class="px-4 py-2 border rounded-lg text-primary hover:bg-gray-50">
+        Next &rarr;
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "business/base.html" %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Create an Account</h2>
+
+<form method="post" class="bg-white p-6 rounded shadow space-y-4" id="signupForm">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  
+  {% for field in form %}
+    <div>
+      <label>{{ field.label }}</label>
+      {{ field }}
+      {% for error in field.errors %}
+        <p class="text-red-500 text-sm">{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  <button class="bg-primary text-white px-4 py-2 rounded hover:bg-green-800">Sign Up</button>
+</form>
+
+<script>
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    const password1 = document.getElementById('id_password1').value;
+    const password2 = document.getElementById('id_password2').value;
+    if (password1 !== password2) {
+      e.preventDefault();
+      alert("Passwords do not match");
+    }
+  });
+</script>
+{% endblock %}

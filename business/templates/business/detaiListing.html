@@ -1,0 +1,83 @@
+{% extends 'business/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="listing-detail-container">
+
+    <h1>{{ listing.name }}</h1>
+    
+    {% if listing.image %}
+        <img src="{{ listing.image.url }}" alt="{{ listing.name }}" class="listing-image">
+    {% else %}
+        <img src="{% static 'images/no-image.jpg' %}" alt="No image available" class="listing-image">
+    {% endif %}
+
+    {% if user.is_authenticated %}
+        <form action="{% url 'toggle_favorite' listing.pk %}" method="post">
+            {% csrf_token %}
+            {% if is_favorite %}
+    <button type="submit">💔 Remove Favorite</button>
+             {% else %}
+    <button type="submit">❤️ Add to Favorites</button>
+            {% endif %}
+
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to save this listing</p>
+    {% endif %}
+
+    <div class="listing-info">
+        <p><strong>Category:</strong> {{ listing.category }}</p>
+        <p><strong>Description:</strong> {{ listing.description }}</p>
+        <p><strong>Address:</strong> {{ listing.address }}</p>
+        <p><strong>Phone:</strong> {{ listing.phone }}</p>
+        <p><strong>Email:</strong> {{ listing.email }}</p>
+    </div>
+
+    <a href="{% url 'my_listings' %}" class="back-btn">⬅ Back to Listings</a>
+</div>
+
+<style>
+.listing-detail-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.listing-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+button.add-fav {
+    background: #ff4d4d;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button.remove-fav {
+    background: #777;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+</style>
+{% endblock %}

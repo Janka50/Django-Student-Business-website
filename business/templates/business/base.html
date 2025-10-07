@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+{% load static%}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Al-Istiqama Directory{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#006400',   // Deep green
+            accent: '#ffffff',
+            muted: '#f0fdf4',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-muted text-gray-900">
+
+  <header class="bg-primary text-accent p-4">
+    <div class="flex items-center space-x-3">
+      <!-- University Logo Placeholder -->
+      <img src="{% static 'business/images/image5.jpg' %}"
+           alt="University Logo" 
+           class="h-10 w-10 object-contain bg-white rounded-full" />
+      <h1 class="text-xl font-bold">Al-Istiqama University Directory</h1>
+    </div>
+  </header>
+
+  <main class="p-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-primary text-accent p-4 text-center text-sm">
+    &copy; {% now "Y" %} Al-Istiqama University
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends 'business/base.html' %}
+{% block content %}
+
+<script>
+document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    let query = document.querySelector('input[name="q"]').value;
+
+    fetch(`?q=${query}`)
+        .then(response => response.text())
+        .then(html => {
+            let parser = new DOMParser();
+            let doc = parser.parseFromString(html, 'text/html');
+            let results = doc.querySelector('#results').innerHTML;
+            document.querySelector('#results').innerHTML = results;
+        });
+});
+</script>
+
+
+<h2>Find a Business</h2>
+
+<form method="GET" action="{% url 'business_list' %}" id="searchForm">
+    <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<div id="results">
+    {% for business in listings %}
+        <div class="card">
+            {% if business.image %}
+                <img src="{{ business.image.url }}" alt="{{ business.name }}">
+            {% endif %}
+            <h3>{{ business.name }}</h3>
+            <p>{{ business.description|truncatewords:15 }}</p>
+            <small>{{ business.location }}</small>
+        </div>
+    {% empty %}
+        <p>No businesses found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

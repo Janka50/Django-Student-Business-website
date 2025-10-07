@@ -1,0 +1,97 @@
+{% extends 'business/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        text-align: center;
+        margin: 30px 0;
+        color: #333;
+    }
+
+    .dashboard-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card-content h3 {
+        margin: 0 0 8px;
+        font-size: 1.2rem;
+        color: #222;
+    }
+
+    .card-content p {
+        margin: 0;
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .no-listings {
+        text-align: center;
+        padding: 50px;
+        font-size: 1.1rem;
+        color: #777;
+    }
+</style>
+
+<h1>My Business Listings</h1>
+<div class="dashboard-cards">
+    {% for business in listings %}
+        <div class="card">
+            {% if business.image %}
+                <img src="{{ business.image.url }}" alt="{{ business.name }}">
+            {% else %}
+                <img src="{% static 'images/no-image.jpg' %}" alt="No image">
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ business.name }}</h3>
+                <p>{{ business.description|truncatewords:20 }}</p>
+                <a href="{% url 'listing_detail' business.pk %}" class="text-blue-500 hover:underline">
+                    View Details
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="no-listings">
+            You don’t have any business listings yet.
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
